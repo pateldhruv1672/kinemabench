@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KinemaBench sensor calibration",
+  "description": "load_n = table(counts - bias_counts) - tare_n, linear between table points",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "sensors"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "schema_version": {"const": 1},
+    "sensors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "unit", "bias_counts", "tare_n", "gain_table", "nonlinearity", "updated_at"],
+        "properties": {
+          "name": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+          "unit": {"enum": ["N", "counts"]},
+          "bias_counts": {"type": "number", "minimum": -32768, "maximum": 32767},
+          "tare_n": {"type": "number"},
+          "gain_table": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["counts", "load_n"],
+              "properties": {"counts": {"type": "number"}, "load_n": {"type": "number"}}
+            }
+          },
+          "nonlinearity": {"type": ["number", "null"], "minimum": 0},
+          "updated_at": {"type": ["string", "null"]}
+        }
+      }
+    }
+  }
+}

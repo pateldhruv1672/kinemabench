@@ -1,0 +1,51 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "kinemabench"
+version = "0.1.0"
+description = "Control and telemetry replay console for benchtop actuators and sensor rigs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "h5py>=3.12",
+  "jsonschema>=4.21",
+  "numpy>=2.0",
+  "pyarrow>=18",
+  "pyserial>=3.5",
+  "uvicorn>=0.32",
+  "websockets>=13",
+]
+
+[project.optional-dependencies]
+desktop = ["pywebview>=5"]
+dev = ["httpx>=0.27", "mypy>=1.13", "pytest>=8", "ruff>=0.8", "types-jsonschema", "types-pyserial"]
+
+[project.scripts]
+kinemabench = "kinemabench.cli:main"
+
+[tool.scikit-build]
+minimum-version = "0.10"
+wheel.packages = ["python/kinemabench"]
+# The built web UI is ignored by git but belongs in the wheel.
+sdist.include = ["python/kinemabench/static/**"]
+build-dir = "build/{wheel_tag}"
+
+[tool.mypy]
+strict = true
+files = ["python", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["h5py.*", "pyarrow.*", "webview.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
