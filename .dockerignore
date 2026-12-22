@@ -1,0 +1,7 @@
+.git
+.venv
+build
+data
+**/node_modules
+python/kinemabench/static
+**/__pycache__
