@@ -33,7 +33,8 @@ LOST_S = 1.0  # telemetry this late counts as a lost connection
 ARM_GRACE_S = 0.5
 JOG_TTL_MS = 200  # the device stops by itself if jog commands dry up
 BRAKING_MM_S2 = 400.0
-REACTION_S = 0.06
+REACTION_S = 0.1  # near a limit, a jog lasts this long minus the telemetry delay
+TELEMETRY_DELAY_S = 0.02
 PRETRIGGER_S = 2.0
 MAX_SPEED_MM_S = 100.0
 MAX_TRAVEL_MM = 60.0
@@ -296,7 +297,13 @@ class Bench:
         # left: solves v * REACTION_S + v^2 / (2 * BRAKING) = room for v.
         reach = math.sqrt(REACTION_S**2 + 2 * room / BRAKING_MM_S2) - REACTION_S
         speed = min(speed, BRAKING_MM_S2 * reach)
-        self._send(p.jog(index, speed if forward else -speed, JOG_TTL_MS))
+        # Let the command expire while there is still room to brake, so the axis
+        # stops short of the limit even if this process stalls.
+        ttl_ms = JOG_TTL_MS
+        if speed > 0:
+            coast = (room - speed**2 / (2 * BRAKING_MM_S2)) / speed - TELEMETRY_DELAY_S
+            ttl_ms = min(ttl_ms, int(coast * 1000))
+        self._send(p.jog(index, speed if forward else -speed, ttl_ms))
 
     def stop(self) -> None:
         """Anyone may stop motion."""

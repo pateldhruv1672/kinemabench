@@ -77,10 +77,10 @@ instead of overwriting others.
 ### Motion rules
 
 - One window has control at a time. Anyone can stop or trip the E-stop.
-- Jogging lasts only while a button is held. Commands expire on the device after 200 ms, so a frozen
+- Jogging lasts only while a button is held. Commands expire on the device within 200 ms, so a frozen
   browser or lost link stops the axis.
-- Speed is reduced near a soft limit so that braking fits in the room left. The device enforces the
-  limits as well.
+- Speed is reduced near a soft limit so that braking fits in the room left, and commands expire sooner
+  there, so a stalled console cannot run past the limit. The device enforces the limits as well.
 - Late telemetry, an E-stop, a lost link or a closed controlling window all disarm the drives.
 - Reconnecting is automatic; re-arming never is.
 - Requests from other web origins are refused, so another page in your browser cannot move the rig.

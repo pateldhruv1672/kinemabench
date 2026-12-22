@@ -94,6 +94,18 @@ def test_travel_ends_at_the_soft_limit(bench: Bench) -> None:
         bench.set_limits("me", 1, 5, -5)
 
 
+@pytest.mark.parametrize("velocity", [20, 100])
+def test_a_stalled_console_cannot_run_past_the_soft_limit(bench: Bench, velocity: float) -> None:
+    connect(bench)
+    bench.take_control("me")
+    bench.set_limits("me", 1, -10, 3)
+    bench.arm("me")
+    bench.jog("me", 1, velocity)
+    time.sleep(0.2)  # the command is never renewed, and nothing is read
+    tick_for(bench, 0.3)
+    assert 1 < bench.axes[1].position_mm < 3.05
+
+
 def test_hardware_estop_disarms_and_latches(bench: Bench) -> None:
     connect(bench, arm=True)
     bench.jog("me", 1, 50)
