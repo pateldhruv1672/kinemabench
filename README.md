@@ -10,6 +10,20 @@ A simulated two-axis rig is included, so you can try everything without hardware
 > **Not a safety device.** The on-screen E-stop is a request sent over the same link as everything
 > else. Always wire a hardware E-stop that cuts drive power by itself.
 
+![Live view with position, force and motor current plots beside the jog, limit and recording controls](docs/images/live.png)
+
+## Screenshots
+
+**Replay.** Contacts, saturation and missing data are marked on the timeline and listed as events.
+
+![Replay view with a marked timeline, three plots and a list of seven events](docs/images/replay.png)
+
+**Calibration.** One sensor is calibrated, and another has three known loads ready to fit.
+
+![Calibrate view with four force sensors and a table of loads and counts](docs/images/calibrate.png)
+
+*All screenshots show the simulated rig.*
+
 ## Quick start
 
 Needs Python 3.11+, Node 22+, CMake 3.20+ and a C++17 compiler, on Linux or macOS.

@@ -331,8 +331,8 @@ function ReplayPlot(props: {
   const units = new Set(names.map((n) => info.units[n]));
   const unit = units.size === 1 ? [...units][0] : group.unit;
   // The bucket under the cursor, for the readout.
-  let at = data.t.findIndex((t) => t > cursor) - 1;
-  if (at === -2) at = data.t.length - 1;
+  const next = data.t.findIndex((t) => t > cursor);
+  const at = next < 0 ? data.t.length - 1 : Math.max(0, next - 1);
   const read = (n: string) => {
     const c = data.channels[n];
     if (!c || at < 0) return "";
