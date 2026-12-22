@@ -58,10 +58,10 @@ def main() -> None:
         wait("axis moved", lambda s: s["axes"][1]["position_mm"] > 5)
         call("/api/sim", "POST", {"unplug": True})
         wait("disarmed when unplugged", lambda s: not s["armed"])
-        wait(
-            "reconnected, still disarmed",
-            lambda s: s["connection"] == "connected" and not s["armed"],
-        )
+        wait("noticed the lost link", lambda s: s["connection"] == "connecting")
+        state = wait("reconnected", lambda s: s["connection"] == "connected")
+        if state["armed"]:
+            raise SystemExit("FAILED  the bench re-armed itself after reconnecting")
         socket.send('{"type": "arm"}')
         wait("armed again", lambda s: s["armed"])
     state = wait("disarmed when the window closed", lambda s: not s["armed"])

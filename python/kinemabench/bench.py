@@ -263,7 +263,7 @@ class Bench:
             raise Refused("The emergency stop button is pressed")
         if self.status & p.Status.ESTOP_LATCHED:
             raise Refused("Reset the emergency stop first")
-        if time.monotonic() - self._last_data > QUIET_S:
+        if self.connected and time.monotonic() - self._last_data > QUIET_S:
             raise Refused("Telemetry is late, so the bench cannot be armed")
         self._send(p.STOP, p.enable(True))
         self.armed = True
